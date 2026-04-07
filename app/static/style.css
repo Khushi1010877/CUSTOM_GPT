@@ -1,0 +1,101 @@
+:root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --border: #d3dae6;
+    --text: #1f2937;
+    --accent: #2563eb;
+    --assistant: #e0f2fe;
+    --user: #dcfce7;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 2rem;
+}
+
+.chat-window {
+    min-height: 320px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    background: #f9fafb;
+    overflow-y: auto;
+}
+
+.message {
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    max-width: 85%;
+}
+
+.message.You {
+    background: var(--user);
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.message.AI {
+    background: var(--assistant);
+}
+
+.message.System {
+    background: #fde68a;
+}
+
+.controls {
+    margin-top: 18px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    resize: vertical;
+    font-size: 1rem;
+}
+
+.control-row {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+button {
+    background: var(--accent);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+label {
+    font-size: 0.95rem;
+}

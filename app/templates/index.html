@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Math Assistant</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Math Assistant</h1>
+        <div class="chat-window" id="chatWindow"></div>
+        <div class="controls">
+            <textarea id="messageInput" placeholder="Ask a math question..."></textarea>
+            <div class="control-row">
+                <label><input type="checkbox" id="memoryToggle" /> Memory mode</label>
+                <button id="sendButton">Send</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const chatWindow = document.getElementById('chatWindow');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const memoryToggle = document.getElementById('memoryToggle');
+
+        function addMessage(role, text) {
+            const messageElem = document.createElement('div');
+            messageElem.className = `message ${role}`;
+            messageElem.innerHTML = `<strong>${role}:</strong> <span>${text}</span>`;
+            chatWindow.appendChild(messageElem);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+            addMessage('You', message);
+            messageInput.value = '';
+
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    message,
+                    use_memory: memoryToggle.checked
+                })
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+                addMessage('AI', data.response);
+            } else {
+                addMessage('System', data.error || 'Something went wrong');
+            }
+        }
+
+        sendButton.addEventListener('click', sendMessage);
+        messageInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

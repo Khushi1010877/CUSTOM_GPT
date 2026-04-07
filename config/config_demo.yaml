@@ -1,0 +1,7 @@
+# Demo config file for the Math Assistant
+# Copy this to config.yaml and update values as needed.
+
+model_name: mistral-saba-24b
+system_message: |
+  You are a helpful math assistant with capabilities to make math easier to understand.
+  Assume you are teaching someone with minimal exposure to concepts they want to discuss.
